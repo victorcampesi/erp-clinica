@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ErpClinica.Api/ErpClinica.Api.csproj" />
+    <Project Path="src/ErpClinica.Application/ErpClinica.Application.csproj" />
+    <Project Path="src/ErpClinica.Domain/ErpClinica.Domain.csproj" />
+    <Project Path="src/ErpClinica.Infrastructure/ErpClinica.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ErpClinica.Tests/ErpClinica.Tests.csproj" />
+  </Folder>
+</Solution>
