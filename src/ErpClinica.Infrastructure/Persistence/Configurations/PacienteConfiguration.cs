@@ -6,20 +6,25 @@ namespace ErpClinica.Infrastructure.Persistence.Configurations;
 
 public class PacienteConfiguration : IEntityTypeConfiguration<Paciente>
 {
-    public void Configure(EntityTypeBuilder<Paciente> builder)
+   public void Configure(EntityTypeBuilder<Paciente> builder)
     {
-        builder.HasKey(p => p.Id);
+    builder.ToTable("Pacientes");
 
-        builder.Property(p => p.NomeCompleto).IsRequired().HasMaxLength(200);
+    builder.HasKey(p => p.Id);
 
-        builder.Property(p => p.DataNascimento).IsRequired();
+    builder.Property(p => p.NomeCompleto)
+        .IsRequired()
+        .HasMaxLength(200);
 
-        builder.HasMany(p => p.Identificadores)
-            .WithOne()
-            .HasForeignKey(i => i.PacienteId)
-            .OnDelete(DeleteBehavior.Cascade);
+    builder.Property(p => p.DataNascimento)
+        .IsRequired();
 
-        builder.Metadata.FindNavigation(nameof(Paciente.Identificadores))!
-            .SetPropertyAccessMode(PropertyAccessMode.Field);
+    builder.HasMany(p => p.Identificadores)
+        .WithOne()
+        .HasForeignKey(i => i.PacienteId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    builder.Metadata.FindNavigation(nameof(Paciente.Identificadores))!
+        .SetPropertyAccessMode(PropertyAccessMode.Field);
     }
 }

@@ -8,10 +8,15 @@ public class EspecialidadeConfiguration : IEntityTypeConfiguration<Especialidade
 {
     public void Configure(EntityTypeBuilder<Especialidade> builder)
     {
-        builder.HasKey(e => e.Id);
+    builder.ToTable("Especialidades");
 
-        builder.Property(e => e.Nome).IsRequired().HasMaxLength(150);
+    builder.HasKey(e => e.Id);
 
-        builder.Property(e => e.Descricao).HasMaxLength(500);
+    builder.Property(e => e.Nome)
+        .IsRequired()
+        .HasMaxLength(150);
+
+    builder.Property(e => e.Descricao)
+        .HasMaxLength(500);
     }
 }

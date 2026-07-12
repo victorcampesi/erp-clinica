@@ -11,7 +11,7 @@ public class ErpClinicalDbContext : DbContext
     }
 
     public DbSet<Paciente> Pacientes => Set<Paciente>();
-    public DbSet<Profissional> Profissionals => Set<Profissional>();
+    public DbSet<Profissional> Profissionais => Set<Profissional>();
     public DbSet<Especialidade> Especialidades => Set<Especialidade>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

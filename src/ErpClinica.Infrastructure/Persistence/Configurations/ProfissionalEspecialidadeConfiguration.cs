@@ -8,13 +8,16 @@ public class ProfissionalEspecialidadeConfiguration : IEntityTypeConfiguration<P
 {
     public void Configure(EntityTypeBuilder<ProfissionalEspecialidade> builder)
     {
-        builder.HasKey(pe => pe.Id);
+    builder.ToTable("ProfissionaisEspecialidades");
 
-        builder.HasIndex(pe => new { pe.ProfissionalId, pe.EspecialidadeId }).IsUnique();
+    builder.HasKey(pe => pe.Id);
 
-        builder.HasOne(pe => pe.Especialidade)
-            .WithMany()
-            .HasForeignKey(pe => pe.EspecialidadeId)
-            .OnDelete(DeleteBehavior.Restrict);
+    builder.HasIndex(pe => new { pe.ProfissionalId, pe.EspecialidadeId })
+        .IsUnique();
+
+    builder.HasOne(pe => pe.Especialidade)
+        .WithMany()
+        .HasForeignKey(pe => pe.EspecialidadeId)
+        .OnDelete(DeleteBehavior.Restrict);
     }
 }
