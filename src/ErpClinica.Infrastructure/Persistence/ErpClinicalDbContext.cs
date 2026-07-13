@@ -1,5 +1,6 @@
 using ErpClinica.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using ErpClinica.Domain.Financeiro;
 
 namespace ErpClinica.Infrastructure.Persistence;
 
@@ -10,6 +11,7 @@ public class ErpClinicalDbContext : DbContext
         
     }
 
+    public DbSet<Lancamento> Lancamentos => Set<Lancamento>();
     public DbSet<Paciente> Pacientes => Set<Paciente>();
     public DbSet<Profissional> Profissionais => Set<Profissional>();
     public DbSet<Especialidade> Especialidades => Set<Especialidade>();
