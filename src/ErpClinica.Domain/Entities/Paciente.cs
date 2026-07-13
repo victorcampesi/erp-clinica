@@ -1,18 +1,18 @@
+using ErpClinica.Domain.Common;
 using ErpClinica.Domain.Enums;
 
 namespace ErpClinica.Domain.Entities;
 
-public class Paciente
+public class Paciente : AuditableEntity
 {
-    public Guid Id { get; private set; }
     public string NomeCompleto { get; private set; } = string.Empty;
-    public DateOnly DataNascimento { get; private set; } 
+    public DateOnly DataNascimento { get; private set; }
     public bool Ativo { get; private set; }
 
     private readonly List<IdentificadorPaciente> _identificadores = new();
     public IReadOnlyCollection<IdentificadorPaciente> Identificadores => _identificadores.AsReadOnly();
 
-    private Paciente() {}
+    private Paciente() { }
 
     public Paciente(string nomeCompleto, DateOnly dataNascimento)
     {
@@ -21,7 +21,6 @@ public class Paciente
             throw new ArgumentException("Nome do paciente é obrigatório.", nameof(nomeCompleto));
         }
 
-        Id = Guid.NewGuid();
         NomeCompleto = nomeCompleto;
         DataNascimento = dataNascimento;
         Ativo = true;
