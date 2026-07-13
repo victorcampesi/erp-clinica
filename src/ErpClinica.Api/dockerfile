@@ -1,0 +1,23 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY ["src/ErpClinica.Api/ErpClinica.Api.csproj", "src/ErpClinica.Api/"]
+COPY ["src/ErpClinica.Application/ErpClinica.Application.csproj", "src/ErpClinica.Application/"]
+COPY ["src/ErpClinica.Infrastructure/ErpClinica.Infrastructure.csproj", "src/ErpClinica.Infrastructure/"]
+COPY ["src/ErpClinica.Domain/ErpClinica.Domain.csproj", "src/ErpClinica.Domain/"]
+
+RUN dotnet restore "src/ErpClinica.Api/ErpClinica.Api.csproj"
+
+COPY . .
+WORKDIR "/src/src/ErpClinica.Api"
+RUN dotnet build "ErpClinica.Api.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "ErpClinica.Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+WORKDIR /app
+EXPOSE 8080
+
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "ErpClinica.Api.dll"]

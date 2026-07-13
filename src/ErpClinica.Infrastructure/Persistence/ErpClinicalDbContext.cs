@@ -1,14 +1,13 @@
+using ErpClinica.Application.Common.Interfaces;
 using ErpClinica.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using ErpClinica.Domain.Financeiro;
 
 namespace ErpClinica.Infrastructure.Persistence;
 
-public class ErpClinicalDbContext : DbContext
+public class ErpClinicalDbContext : DbContext, IApplicationDbContext
 {
     public ErpClinicalDbContext(DbContextOptions<ErpClinicalDbContext> options) : base(options)
     {
-        
     }
 
     public DbSet<Lancamento> Lancamentos => Set<Lancamento>();

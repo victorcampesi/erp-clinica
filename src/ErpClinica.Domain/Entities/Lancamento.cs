@@ -1,24 +1,12 @@
+using ErpClinica.Domain.Enums;
 using ErpClinica.Domain.Common;
 
-namespace ErpClinica.Domain.Financeiro;
+namespace ErpClinica.Domain.Entities;
 
-public enum TipoLancamento
-{
-    Receita = 1,
-    Despesa = 2
-}
-
-public enum StatusLancamento
-{
-    Pendente = 1,
-    Pago = 2,
-    Vencido = 3,
-    Cancelado = 4
-}
 
 public class Lancamento : AuditableEntity
 {
-    public string Descricao { get; private set; } = default!;
+    public string Descricao { get; private set; } = string.Empty;
     public decimal Valor { get; private set; }
     public TipoLancamento Tipo { get; private set; }
     public StatusLancamento Status { get; private set; }
@@ -28,19 +16,19 @@ public class Lancamento : AuditableEntity
     public Guid? PacienteId { get; private set; }
     public Guid? AgendamentoId { get; private set; }
 
-    protected Lancamento() { }
+    private Lancamento() { }
 
-    private Lancamento(
-        string descricao,
-        decimal valor,
-        TipoLancamento tipo,
-        DateOnly dataVencimento)
+    public Lancamento(string descricao, decimal valor, TipoLancamento tipo, DateOnly dataVencimento)
     {
         if (string.IsNullOrWhiteSpace(descricao))
-            throw new ArgumentException("Descrição é obrigatória.", nameof(descricao));
+        {
+            throw new ArgumentException("Descrição do lançamento é obrigatória.", nameof(descricao));
+        }
 
         if (valor <= 0)
-            throw new ArgumentException("Valor deve ser maior que zero.", nameof(valor));
+        {
+            throw new ArgumentException("Valor do lançamento deve ser maior que zero.", nameof(valor));
+        }
 
         Descricao = descricao;
         Valor = valor;
@@ -49,19 +37,12 @@ public class Lancamento : AuditableEntity
         Status = StatusLancamento.Pendente;
     }
 
-    public static Lancamento Criar(
-        string descricao,
-        decimal valor,
-        TipoLancamento tipo,
-        DateOnly dataVencimento)
-    {
-        return new Lancamento(descricao, valor, tipo, dataVencimento);
-    }
-
     public void MarcarComoPago(DateOnly dataPagamento)
     {
         if (Status == StatusLancamento.Cancelado)
+        {
             throw new InvalidOperationException("Não é possível pagar um lançamento cancelado.");
+        }
 
         Status = StatusLancamento.Pago;
         DataPagamento = dataPagamento;
@@ -70,11 +51,27 @@ public class Lancamento : AuditableEntity
     public void Cancelar()
     {
         if (Status == StatusLancamento.Pago)
+        {
             throw new InvalidOperationException("Não é possível cancelar um lançamento já pago.");
+        }
 
         Status = StatusLancamento.Cancelado;
     }
 
-    public void VincularPaciente(Guid pacienteId) => PacienteId = pacienteId;
-    public void VincularAgendamento(Guid agendamentoId) => AgendamentoId = agendamentoId;
+    public void VincularPaciente(Guid pacienteId)
+    {
+        if (AgendamentoId is not null)
+        {
+            throw new InvalidOperationException(
+                "Lançamento já vinculado a um agendamento; o paciente é obtido através dele.");
+        }
+
+        PacienteId = pacienteId;
+    }
+
+    public void VincularAgendamento(Guid agendamentoId, Guid pacienteId)
+    {
+        AgendamentoId = agendamentoId;
+        PacienteId = pacienteId;
+    }
 }

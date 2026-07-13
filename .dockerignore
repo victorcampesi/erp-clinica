@@ -1,0 +1,13 @@
+cat > .dockerignore << 'EOF'
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/node_modules/
+.env
+.env.*
+!.env.example
+**/Migrations/*.Designer.cs.orig
+.git/
+*.md
+EOF

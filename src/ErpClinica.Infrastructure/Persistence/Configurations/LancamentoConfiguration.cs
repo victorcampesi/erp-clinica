@@ -1,4 +1,4 @@
-using ErpClinica.Domain.Financeiro;
+using ErpClinica.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
